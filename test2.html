@@ -758,6 +758,13 @@
       telScan.textContent = scanStates[si];
     }
   }, 3000);
+
+  /* ── Boot sequence ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('boot')?.classList.add('done');
+  }, 1400);
+});
 </script>
 </body>
 </html>
