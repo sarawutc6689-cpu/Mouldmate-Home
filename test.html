@@ -169,7 +169,6 @@
     background:radial-gradient(circle, rgba(255,45,63,.6), transparent 70%);
     box-shadow:0 0 40px rgba(255,45,63,.6);
   }
-  /* offsets for exploded view */
   .layer-top{ transform:translate(-50%,-50%) rotateX(65deg) translateZ(80px); }
   .layer-mid{ transform:translate(-50%,-50%) rotateX(65deg) translateZ(0); }
   .layer-bot{ transform:translate(-50%,-50%) rotateX(65deg) translateZ(-80px); }
@@ -220,13 +219,50 @@
     display:flex; align-items:center; justify-content:space-between;
     padding:1.4rem 2.4rem;
   }
-  .brand{display:flex;align-items:center;gap:.8rem;}
-  .brand img{height:36px;width:auto;filter:drop-shadow(0 0 14px rgba(224,30,43,.7));}
-  .brand b{
-    font-family:'Orbitron',sans-serif;font-weight:800;font-size:.9rem;
-    letter-spacing:.18em; color:var(--paper);
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:.9rem;
+    line-height:1;
   }
-  .brand b span{color:var(--red-hot);}
+  .brand img{
+    height:36px;
+    width:auto;
+    display:block;
+    filter:drop-shadow(0 0 14px rgba(224,30,43,.7));
+  }
+  /* ✅ ปรับให้ข้อความสองฝั่งเท่ากัน + มีจุดกลาง */
+  .brand-text{
+    display:flex;
+    align-items:center;
+    gap:.65rem;
+    font-family:'Orbitron',sans-serif;
+    font-weight:800;
+    font-size:.86rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    line-height:1;
+    white-space:nowrap;
+  }
+  .brand-text .bt-left{
+    color:var(--paper);
+    font-size:.86rem;
+    line-height:1;
+  }
+  .brand-text .bt-dot{
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--red-hot);
+    box-shadow:0 0 10px 2px rgba(255,45,63,.9);
+    flex:none;
+    transform:translateY(1px);
+  }
+  .brand-text .bt-right{
+    color:var(--red-hot);
+    font-size:.86rem;
+    line-height:1;
+    text-shadow:0 0 12px rgba(255,45,63,.6);
+  }
 
   .top-right{display:flex; align-items:center; gap:1.6rem;}
   .live-tag{
@@ -282,8 +318,11 @@
 
   /* ── HERO TITLE (floating center-bottom) ── */
   .hero-overlay{
-    position:absolute; left:0; right:0; bottom:8%; z-index:45;
-    text-align:center; pointer-events:none;
+    position:absolute; left:0; right:0;
+    bottom:140px; /* ✅ เว้นระยะเหนือ dock */
+    z-index:45;
+    text-align:center;
+    pointer-events:none;
     padding:0 2rem;
   }
   .hero-eyebrow{
@@ -297,7 +336,7 @@
   .hero-title{
     font-family:'Orbitron',sans-serif;
     font-weight:900;
-    font-size:clamp(2.6rem, 7vw, 6rem);
+    font-size:clamp(2.2rem, 5.6vw, 4.8rem); /* ✅ ลดขนาดลงเล็กน้อยไม่ให้ชน dock */
     letter-spacing:-.02em;
     line-height:.95;
     color:var(--paper);
@@ -320,8 +359,9 @@
   .dock{
     position:absolute; bottom:0; left:0; right:0; z-index:60;
     display:flex; justify-content:center; align-items:flex-end;
-    gap:1rem; padding:1.6rem 2rem 2rem;
-    background:linear-gradient(0deg, rgba(4,4,6,.95) 0%, rgba(4,4,6,.7) 40%, transparent 100%);
+    gap:1rem;
+    padding:1.6rem 2rem 2.2rem; /* ✅ เว้นล่างเพิ่ม */
+    background:linear-gradient(0deg, rgba(4,4,6,.95) 0%, rgba(4,4,6,.75) 45%, transparent 100%);
   }
   .dock-btn{
     position:relative;
@@ -370,7 +410,7 @@
 
   /* ── CLICK HINT ── */
   .hint{
-    position:absolute; bottom:42%; left:50%;
+    position:absolute; bottom:46%; left:50%;
     transform:translateX(-50%);
     font-family:'IBM Plex Mono',monospace;
     font-size:.62rem; letter-spacing:.28em;
@@ -409,7 +449,7 @@
   /* ── MOBILE ── */
   @media(max-width:900px){
     .rail{display:none;}
-    .mold-scene{width:420px;height:420px;}
+    .mold-scene{width:420px;height:420px; top:44%;}
     .ring-1{width:340px;height:340px;}
     .ring-2{width:260px;height:260px;}
     .ring-3{width:200px;height:200px;}
@@ -417,15 +457,29 @@
     .v-type-left,.v-type-right{font-size:clamp(4rem, 18vw, 7rem);}
     .topbar{padding:1rem 1.4rem;}
     .brand img{height:28px;}
-    .brand b{font-size:.75rem;}
-    .hero-title{font-size:clamp(2rem, 10vw, 3.5rem);}
-    .dock{flex-direction:column; padding:1rem 1.2rem 1.4rem;}
+    .brand-text{font-size:.72rem; gap:.5rem;}
+    .brand-text .bt-left,
+    .brand-text .bt-right{font-size:.72rem;}
+
+    /* ✅ เว้นระยะ hero กับ dock บนมือถือ */
+    .hero-overlay{
+      bottom:170px;
+    }
+    .hero-title{font-size:clamp(1.8rem, 8vw, 3rem);}
+    .hero-eyebrow{font-size:.58rem; letter-spacing:.34em;}
+
+    .dock{
+      flex-direction:column;
+      padding:1rem 1.2rem 1.6rem;
+      gap:.7rem;
+    }
     .dock-btn{width:100%; justify-content:center;}
     .hint{display:none;}
   }
   @media(max-width:480px){
     .top-right{gap:.8rem;}
     .live-tag span:not(.d){display:none;}
+    .hero-overlay{bottom:180px;}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -474,7 +528,12 @@
   <div class="topbar">
     <div class="brand">
       <img src="PASTE_LOGO_BASE64_HERE" alt="TOKAI TIRE & TRACK"/>
-      <b>MOULD<span>MATE</span></b>
+      <!-- ✅ ข้อความเท่ากัน + จุดกลาง -->
+      <div class="brand-text">
+        <span class="bt-left">TOKAI SOLID TIRE</span>
+        <span class="bt-dot"></span>
+        <span class="bt-right">MOULDMATE</span>
+      </div>
     </div>
     <div class="top-right">
       <div class="live-tag">
