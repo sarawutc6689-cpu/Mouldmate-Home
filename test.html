@@ -488,6 +488,40 @@
     .v-type-left, .v-type-right, .big-band-inner{animation:none;}
     .layer{transition:none;}
   }
+
+   /* ── BOOT SEQUENCE ── */
+  .boot{
+    position:fixed; inset:0; z-index:9999; background:var(--void);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1.2rem; transition:opacity .8s ease, visibility .8s;
+  }
+  .boot.done{opacity:0; visibility:hidden;}
+  .boot-logo{
+    font-family:'Orbitron',sans-serif; font-weight:900; font-size:clamp(1.8rem,5vw,3rem);
+    letter-spacing:.2em; color:var(--paper);
+    text-shadow:0 0 30px var(--red-glow);
+    animation:bootFlicker 1.4s ease-in-out;
+  }
+  .boot-logo span{color:var(--tread-red);}
+  @keyframes bootFlicker{
+    0%,100%{opacity:1;} 20%{opacity:.3;} 40%{opacity:1;}
+    60%{opacity:.5;} 80%{opacity:1;}
+  }
+  .boot-bar{
+    width:min(320px,70vw); height:2px; background:rgba(224,30,43,.2);
+    position:relative; overflow:hidden;
+  }
+  .boot-bar::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent, var(--red-glow), transparent);
+    animation:bootScan 1.4s ease-in-out infinite;
+  }
+  @keyframes bootScan{ from{transform:translateX(-100%);} to{transform:translateX(100%);} }
+  .boot-text{
+    font-family:'IBM Plex Mono',monospace; font-size:.65rem;
+    letter-spacing:.3em; color:var(--paper-dim); text-transform:uppercase;
+  }
+
 </style>
 </head>
 <body>
