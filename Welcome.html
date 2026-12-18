@@ -520,6 +520,153 @@
     .boot-bar::after, .boot-logo{animation:none;}
     .layer{transition:none;}
   }
+
+  /* ══════════════════════════════════════════
+     TABLET LANDSCAPE (901px – 1366px, landscape)
+     ══════════════════════════════════════════ */
+  @media (min-width: 901px) and (max-width: 1366px) and (orientation: landscape){
+
+    /* ใช้ dvh กัน address bar บน iPad */
+    .stage{
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar{
+      padding: 1rem 1.8rem;
+    }
+    .brand img{ height: 32px; }
+    .brand-text{
+      font-size: .78rem;
+      gap: .5rem;
+    }
+    .brand-text .bt-left,
+    .brand-text .bt-right{ font-size: .78rem; }
+    .top-right{ gap: 1.1rem; }
+    .live-tag{ font-size: .58rem; letter-spacing: .16em; }
+    #clock{ font-size: .62rem; }
+
+    /* ── 3D MOLD SCENE: ย่อตามความสูงจอ ── */
+    .mold-scene{
+      width: min(520px, 52vh);
+      height: min(520px, 52vh);
+      top: 47%;
+    }
+    .ring-1{ width: 78%; height: 78%; }
+    .ring-2{ width: 62%; height: 62%; }
+    .ring-3{ width: 48%; height: 48%; }
+    .layer-plate{
+      width: 52%;
+      height: 52%;
+    }
+
+    /* ── VERTICAL TYPOGRAPHY ── */
+    .v-type-left, .v-type-right{
+      font-size: clamp(5rem, 11vw, 9rem);
+    }
+
+    /* ── LEFT RAIL: ย่อ ── */
+    .rail{
+      padding: 0 1.6rem;
+      gap: 1rem;
+    }
+    .rail-item .k{ font-size: .5rem; letter-spacing: .2em; }
+    .rail-item .v{ font-size: .7rem; }
+    .rail-line{ width: 32px; margin: .3rem 0; }
+
+    /* ── HERO: เว้นระยะจาก dock ── */
+    .hero-overlay{
+      bottom: 120px;
+      padding: 0 1.6rem;
+    }
+    .hero-eyebrow{
+      font-size: .58rem;
+      letter-spacing: .4em;
+      margin-bottom: .7rem;
+    }
+    .hero-title{
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
+      line-height: 1;
+    }
+
+    /* ── DOCK: ปุ่มกระชับ ── */
+    .dock{
+      padding: 1.2rem 1.6rem 1.6rem;
+      gap: .8rem;
+    }
+    .dock-btn{
+      padding: .85rem 1.5rem;
+      font-size: .72rem;
+    }
+
+    /* ── HINT ── */
+    .hint{
+      bottom: 43%;
+      font-size: .55rem;
+      letter-spacing: .22em;
+    }
+
+    /* ── BIG BAND ── */
+    .big-band-inner{
+      font-size: clamp(6rem, 15vw, 11rem);
+    }
+  }
+
+  /* ══════════════════════════════════════════
+     TABLET LANDSCAPE ขนาดเล็ก (เช่น 1024x600)
+     จอเตี้ยมาก — ย่อเพิ่ม
+     ══════════════════════════════════════════ */
+  @media (min-width: 901px) and (max-width: 1200px) and (max-height: 700px) and (orientation: landscape){
+    .mold-scene{
+      width: min(420px, 46vh);
+      height: min(420px, 46vh);
+      top: 44%;
+    }
+    .hero-overlay{ bottom: 95px; }
+    .hero-title{ font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .hero-eyebrow{ margin-bottom: .5rem; }
+    .dock{ padding: .9rem 1.4rem 1.2rem; }
+    .dock-btn{ padding: .7rem 1.3rem; font-size: .68rem; }
+    .rail{ gap: .8rem; }
+    .rail-item .v{ font-size: .64rem; }
+    .topbar{ padding: .8rem 1.4rem; }
+    .brand img{ height: 28px; }
+  }
+
+  /* ══════════════════════════════════════════
+     iPad Pro 12.9" landscape (1366x1024) — ใหญ่พอ
+     แต่ยังปรับ proportion ให้สมดุล
+     ══════════════════════════════════════════ */
+  @media (min-width: 1201px) and (max-width: 1500px) and (orientation: landscape){
+    .mold-scene{
+      width: min(560px, 54vh);
+      height: min(560px, 54vh);
+      top: 47%;
+    }
+    .hero-overlay{ bottom: 130px; }
+    .hero-title{ font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+  }
+
+  /* ══════════════════════════════════════════
+     แก้ปัญหา touch: hover บนปุ่มค้าง
+     ══════════════════════════════════════════ */
+  @media (hover: none) and (pointer: coarse){
+    .dock-btn.primary:hover,
+    .dock-btn.ghost:hover{
+      transform: none;
+    }
+    .dock-btn.primary:active{
+      transform: scale(.97);
+      box-shadow: 0 6px 24px rgba(255,45,63,.8);
+    }
+    .dock-btn.ghost:active{
+      transform: scale(.97);
+      border-color: var(--red-hot);
+      background: rgba(224,30,43,.15);
+    }
+  }
+  
 </style>
 </head>
 <body>
